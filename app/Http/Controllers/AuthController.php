@@ -31,12 +31,11 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
+            'notification_preferences' => [],
         ]);
 
         return response()->json(['message' => 'Registration successful', 'user' => $user], 201);
     }
-
-
 
 
     public function login(Request $request)
@@ -49,9 +48,9 @@ class AuthController extends Controller
 
 
         if (!Auth::attempt($validated)) {
-            throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
-            ]);
+            return response()->json([
+                'message' => 'The provided credentials are incorrect.'
+            ], 401);
         }
 
 
